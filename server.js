@@ -71,7 +71,78 @@ app.patch("/api/volunteers/:id", auth, (req, res) => {
 });
 app.delete("/api/volunteers/:id", auth, (req, res) => { write(read().filter(v => v.id !== req.params.id)); res.json({ ok: true }); });
 
-const PAGES = ["index.html", "admin.html", "dashboard.html", "style.css", "script.js"];
+
+/* ---------- Events, attendance, reports ---------- */
+const EFILE = path.join(DATA_DIR, "events.json");
+const readE = () => { try { const d = JSON.parse(fs.readFileSync(EFILE, "utf8")); return Array.isArray(d) ? d : []; } catch { return []; } };
+const writeE = (v) => { fs.writeFileSync(EFILE + ".tmp", JSON.stringify(v, null, 2)); fs.renameSync(EFILE + ".tmp", EFILE); };
+function cleanEvent(b) {
+  const s = (v) => String(v ?? "").trim();
+  const o = { title: s(b.title), date: s(b.date), time: s(b.time).slice(0, 20), place: s(b.place), description: s(b.description), slots: parseInt(b.slots, 10) };
+  if (o.title.length < 3 || o.title.length > 100) return { error: "Enter an event title (3-100 characters)." };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return { error: "Choose a valid date." };
+  if (o.place.length < 2 || o.place.length > 120) return { error: "Enter the event place." };
+  if (o.description.length > 300) return { error: "Description is too long (max 300 characters)." };
+  if (!Number.isInteger(o.slots) || o.slots < 1 || o.slots > 1000) return { error: "Slots must be between 1 and 1000." };
+  return { value: o };
+}
+const pub = (e) => ({ id: e.id, title: e.title, date: e.date, time: e.time, place: e.place, description: e.description, slots: e.slots, taken: e.signups.length });
+
+app.get("/api/events", (req, res) => res.json(readE().sort((a, b) => a.date.localeCompare(b.date)).map(pub)));
+app.post("/api/events", auth, (req, res) => {
+  const r = cleanEvent(req.body || {});
+  if (r.error) return res.status(400).json({ error: r.error });
+  const list = readE(); list.push({ id: crypto.randomUUID(), ...r.value, signups: [] }); writeE(list);
+  res.status(201).json({ ok: true });
+});
+app.delete("/api/events/:id", auth, (req, res) => { writeE(readE().filter(e => e.id !== req.params.id)); res.json({ ok: true }); });
+
+app.post("/api/events/:id/signup", (req, res) => {
+  const email = String((req.body || {}).email || "").trim().toLowerCase();
+  const list = readE(), e = list.find(x => x.id === req.params.id);
+  if (!e) return res.status(404).json({ error: "Event not found." });
+  const v = read().find(x => x.email === email);
+  if (!v) return res.status(404).json({ error: "No volunteer found with that email. Please register first." });
+  if (v.status !== "Approved") return res.status(403).json({ error: "Your registration has not been approved yet." });
+  if (e.signups.some(s => s.volunteerId === v.id)) return res.status(409).json({ error: "You have already joined this event." });
+  if (e.signups.length >= e.slots) return res.status(409).json({ error: "Sorry, this event is full." });
+  e.signups.push({ volunteerId: v.id, attended: false, hours: 0 }); writeE(list);
+  res.status(201).json({ ok: true });
+});
+
+app.get("/api/events/:id/signups", auth, (req, res) => {
+  const e = readE().find(x => x.id === req.params.id);
+  if (!e) return res.status(404).json({ error: "Event not found." });
+  const vs = read();
+  res.json(e.signups.map(s => { const v = vs.find(x => x.id === s.volunteerId); return v ? { ...s, name: v.name, phone: v.phone } : null; }).filter(Boolean));
+});
+app.patch("/api/events/:id/attendance", auth, (req, res) => {
+  const list = readE(), e = list.find(x => x.id === req.params.id);
+  const s = e && e.signups.find(x => x.volunteerId === (req.body || {}).volunteerId);
+  if (!s) return res.status(404).json({ error: "Signup not found." });
+  const h = Number(req.body.hours);
+  s.attended = !!req.body.attended;
+  s.hours = s.attended && h >= 0 && h <= 24 ? h : 0;
+  writeE(list); res.json(s);
+});
+
+app.get("/api/report", auth, (req, res) => {
+  const vs = read(), es = readE();
+  const perVolunteer = vs.map(v => {
+    let signed = 0, attended = 0, hours = 0;
+    es.forEach(e => { const s = e.signups.find(x => x.volunteerId === v.id); if (s) { signed++; if (s.attended) { attended++; hours += s.hours || 0; } } });
+    return { name: v.name, email: v.email, status: v.status || "Pending", signed, attended, hours };
+  });
+  const perEvent = es.map(e => ({ title: e.title, date: e.date, place: e.place, slots: e.slots, signed: e.signups.length,
+    attended: e.signups.filter(s => s.attended).length, hours: e.signups.reduce((t, s) => t + (s.attended ? s.hours || 0 : 0), 0) }));
+  res.json({
+    totals: { volunteers: vs.length, approved: vs.filter(v => v.status === "Approved").length, events: es.length,
+      signups: perEvent.reduce((t, e) => t + e.signed, 0), attended: perEvent.reduce((t, e) => t + e.attended, 0), hours: perEvent.reduce((t, e) => t + e.hours, 0) },
+    perVolunteer, perEvent
+  });
+});
+
+const PAGES = ["index.html", "admin.html", "dashboard.html", "admin-events.html", "report.html", "style.css", "script.js", "events.js"];
 app.get("/", (q, r) => r.sendFile(path.join(__dirname, "index.html")));
 PAGES.forEach(f => app.get("/" + f, (q, r) => r.sendFile(path.join(__dirname, f))));
 app.listen(process.env.PORT || 3000, () => console.log("Hope Foundation running on port " + (process.env.PORT || 3000)));
