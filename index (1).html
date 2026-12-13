@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hope Foundation volunteer registration and community support.">
+  <title>Hope Foundation | Volunteer with Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">H</span><span>Hope <b>Foundation</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#volunteer">Volunteer</a><a href="#events">Events</a><a href="#contact">Contact</a>
+      <a class="nav-admin" href="admin.html">Admin Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">TOGETHER, WE CAN MAKE A DIFFERENCE</p>
+        <h1>Small acts.<br><span>Big impact.</span></h1>
+        <p class="hero-copy">Be part of a caring community working towards a brighter future through education, healthcare and social service.</p>
+        <a class="button button-light" href="#volunteer">Become a Volunteer <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="art-card"><span>♥</span><strong>Give a little.<br>Change a lot.</strong><small>HOPE STARTS WITH YOU</small></div>
+        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+      </div>
+    </section>
+
+    <section class="intro section" id="about">
+      <div class="section-kicker">WHO WE ARE</div>
+      <h2>Building a better community, <span>together.</span></h2>
+      <p>Hope Foundation brings people together to support communities through education, healthcare and social service. We believe that every helping hand can create a meaningful change.</p>
+      <div class="values-grid">
+        <article class="value-card"><div class="value-icon">✦</div><h3>Education</h3><p>Supporting learning and opportunities for all.</p></article>
+        <article class="value-card"><div class="value-icon">＋</div><h3>Healthcare</h3><p>Encouraging healthier and stronger communities.</p></article>
+        <article class="value-card"><div class="value-icon">♡</div><h3>Social Service</h3><p>Helping people through care and compassion.</p></article>
+      </div>
+    </section>
+
+    <section class="volunteer-section section" id="volunteer">
+      <div class="form-panel">
+        <div class="section-kicker">GET INVOLVED</div>
+        <h2>Become a <span>volunteer.</span></h2>
+        <p class="form-intro">Share a little about yourself. Our team will be glad to have you.</p>
+        <form id="volunteerForm">
+          <div class="form-grid">
+            <label>Full name<input type="text" id="name" name="name" placeholder="Your full name" minlength="2" maxlength="80" required></label>
+            <label>Email address<input type="email" id="email" name="email" placeholder="you@example.com" maxlength="120" required></label>
+            <label>Phone number<input type="tel" id="phone" name="phone" placeholder="10-digit phone number" pattern="[0-9+()\- ]{8,18}" required></label>
+            <label>Skills<input type="text" id="skills" name="skills" placeholder="e.g. Teaching, design" maxlength="160" required></label>
+            <label class="full-field">Availability
+              <select id="availability" name="availability" required>
+                <option value="">Choose your availability</option><option>Weekdays</option><option>Weekends</option><option>Both</option>
+              </select>
+            </label>
+          </div>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:14px 0"><input type="checkbox" id="consent" required style="width:auto;margin-top:4px"> I agree that my details may be stored and used to contact me about volunteering.</label>
+          <button class="button button-primary" type="submit">Submit registration <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="volunteer-note"><div class="note-symbol">“</div><h3>Your time can become someone's hope.</h3><p>Every volunteer brings unique skills, energy and kindness. Thank you for considering being part of our mission.</p><span>— Hope Foundation Team</span></aside>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-kicker">UPCOMING EVENTS</div>
+      <h2>Join an <span>event.</span></h2>
+      <p class="form-intro">Approved volunteers can join an event using their registered email.</p>
+      <div id="eventList" class="event-list">Loading events...</div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div><div class="section-kicker">SAY HELLO</div><h2>Let's make good things <span>happen.</span></h2></div>
+      <div class="contact-detail"><span class="contact-icon">✉</span><div><small>EMAIL US</small><a href="mailto:hopefoundation.project@gmail.com">hopefoundation.project@gmail.com</a></div></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>Hope <b>Foundation</b></span></a><p>© <span id="year"></span> Hope Foundation. Made with care. College student project.</p><a href="admin.html">Admin</a></footer>
+  <script src="script.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>
