@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VolunteerHub volunteer registration and community support.">
+  <title>VolunteerHub | Volunteer with Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">V</span><span>Volunteer <b>Hub</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#volunteer">Volunteer</a><a href="#events">Events</a><a href="#contact">Contact</a>
+      <a class="nav-admin" href="admin.html">Admin Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">COMMUNITY VOLUNTEER MANAGEMENT SYSTEM</p>
+        <h1>Organise volunteers.<br><span>Serve better.</span></h1>
+        <p class="hero-copy">One place for community groups to register volunteers, plan events, record attendance and report the hours given.</p>
+        <a class="button button-light" href="#volunteer">Become a Volunteer <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="art-card"><span>♥</span><strong>Give a little.<br>Change a lot.</strong><small>SERVING TOGETHER</small></div>
+        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+      </div>
+    </section>
+
+    <div class="notice">Academic project: this is a college demonstration system for a fictional organisation. No real NGO is involved.</div>
+    <section class="intro section" id="about">
+      <div class="section-kicker">PURPOSE OF THIS PROJECT</div>
+      <h2>Volunteer management, <span>made simple.</span></h2>
+      <p>Many community groups and NGOs keep volunteer details on paper, WhatsApp or scattered spreadsheets. Records get lost, events are hard to plan, and nobody can see how many hours were really given. This project puts it all in one secure web system.</p>
+      <div class="values-grid">
+        <article class="value-card"><div class="value-icon">?</div><h3>What is a volunteer?</h3><p>A person who gives their time and skills freely, without payment, to help a community or cause.</p></article>
+        <article class="value-card"><div class="value-icon">i</div><h3>Why we need your details</h3><p>To contact you, match your skills and availability to tasks, and reach your emergency contact if something goes wrong.</p></article>
+        <article class="value-card"><div class="value-icon">✓</div><h3>What the system does</h3><p>Registers volunteers, schedules events, records attendance and hours, and produces activity reports.</p></article>
+      </div>
+      <div class="values-grid">
+        <article class="value-card"><div class="value-icon">1</div><h3>Register</h3><p>Fill in the volunteer form below.</p></article>
+        <article class="value-card"><div class="value-icon">2</div><h3>Get approved</h3><p>An admin reviews and approves your registration.</p></article>
+        <article class="value-card"><div class="value-icon">3</div><h3>Join &amp; serve</h3><p>Join events, get attendance and hours recorded.</p></article>
+      </div>
+      <p class="tech-line">Built with HTML, CSS and JavaScript (frontend), Node.js and Express (backend) and a database to store the data.</p>
+    </section>
+
+    <section class="volunteer-section section" id="volunteer">
+      <div class="form-panel">
+        <div class="section-kicker">GET INVOLVED</div>
+        <h2>Become a <span>volunteer.</span></h2>
+        <p class="form-intro">Share a little about yourself. Our team will be glad to have you.</p>
+        <form id="volunteerForm">
+          <div class="form-grid">
+            <label>Full name<input type="text" id="name" name="name" placeholder="Your full name" minlength="2" maxlength="80" required></label>
+            <label>Email address<input type="email" id="email" name="email" placeholder="you@example.com" maxlength="120" required></label>
+            <label>Phone number<input type="tel" id="phone" name="phone" placeholder="10-digit phone number" pattern="[0-9+()\- ]{8,18}" required></label>
+            <label>Age<input type="number" id="age" name="age" min="16" max="80" placeholder="Your age" required></label>
+            <label>Gender<select id="gender" name="gender" required><option value="">Choose</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></label>
+            <label>City / area<input type="text" id="city" name="city" placeholder="Where you live" maxlength="60" required></label>
+            <label>Area of interest<select id="area" name="area" required><option value="">Choose</option><option>Education</option><option>Healthcare</option><option>Environment</option><option>Food &amp; Relief</option><option>Events &amp; Fundraising</option><option>Other</option></select></label>
+            <label>Occupation (optional)<input type="text" id="occupation" name="occupation" placeholder="e.g. Student" maxlength="80"></label>
+            <label>Skills<input type="text" id="skills" name="skills" placeholder="e.g. Teaching, design" maxlength="160" required></label>
+            <label class="full-field">Availability
+              <select id="availability" name="availability" required>
+                <option value="">Choose your availability</option><option>Weekdays</option><option>Weekends</option><option>Both</option>
+              </select>
+            </label>
+          <label class="full-field">Previous experience (optional)<input type="text" id="experience" name="experience" placeholder="Any earlier volunteering or relevant experience" maxlength="200"></label>
+            <label>Emergency contact name<input type="text" id="emergencyName" name="emergencyName" placeholder="Parent, guardian or friend" maxlength="80" required></label>
+            <label>Emergency contact phone<input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="Their phone number" pattern="[0-9+()\- ]{8,18}" required></label>
+          </div>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:14px 0"><input type="checkbox" id="consent" required style="width:auto;margin-top:4px"> I understand that my details will be kept private and used only to contact me about volunteering. They will not be shared or used for any other purpose.</label>
+          <button class="button button-primary" type="submit">Submit registration <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="volunteer-note"><div class="note-symbol">“</div><h3>Your time can become someone's hope.</h3><p>Every volunteer brings unique skills, energy and kindness. Thank you for considering joining us.</p><span>— The VolunteerHub Team</span></aside>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-kicker">UPCOMING EVENTS</div>
+      <h2>Join an <span>event.</span></h2>
+      <p class="form-intro">Approved volunteers can join an event using their registered email.</p>
+      <div id="eventList" class="event-list">Loading events...</div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div><div class="section-kicker">SAY HELLO</div><h2>Let's make good things <span>happen.</span></h2></div>
+      <div class="contact-detail"><span class="contact-icon">✉</span><div><small>EMAIL US</small><a href="mailto:hopefoundation.project@gmail.com">hopefoundation.project@gmail.com</a></div></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">V</span><span>Volunteer <b>Hub</b></span></a><p>© <span id="year"></span> VolunteerHub. Made with care. College student project.</p><a href="admin.html">Admin</a></footer>
+  <script src="script.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>
